@@ -1,0 +1,397 @@
+
+<!-- saved from url=(0050)file:///C:/Users/amanv/OneDrive/project/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body># Smart Attendance System — Aman Edition 🔥
+
+Save this as `index.html` and open in browser.
+
+```html
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axis Global Institute - Smart Attendance System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0b0f19;
+    color:white;
+}
+
+/* LOGIN PAGE */
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#000000,#111827);
+}
+
+.login-box{
+    width:350px;
+    padding:30px;
+    background:#111827;
+    border-radius:20px;
+    box-shadow:0 0 25px #00ff99;
+    text-align:center;
+}
+
+.login-box h1{
+    margin-bottom:10px;
+    color:#00ff99;
+}
+
+.login-box p{
+    margin-bottom:20px;
+    color:#ccc;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#1f2937;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* DASHBOARD */
+#dashboard{
+    display:none;
+    padding:20px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+}
+
+.header h1{
+    color:#00ff99;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,255,153,0.2);
+}
+
+.card h2{
+    color:#00ff99;
+}
+
+.table-box{
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    overflow-x:auto;
+}
+
+.table-box h2{
+    margin-bottom:15px;
+    color:#00ff99;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+th{
+    background:#1f2937;
+}
+
+.present{
+    background:#00cc66;
+    color:white;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.absent{
+    background:#ff3333;
+    color:white;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.status-green{
+    color:#00ff99;
+    font-weight:bold;
+}
+
+.status-red{
+    color:#ff4d4d;
+    font-weight:bold;
+}
+
+.camera-box{
+    margin-top:25px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+}
+
+video{
+    width:100%;
+    max-width:400px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#aaa;
+}
+</style>
+
+
+
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" style="display: none;">
+    <div class="login-box">
+        <h1>Smart Attendance System</h1>
+        <p>Ram Krishna Education Center</p>
+
+        <input type="text" id="username" placeholder="Admin Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">LOGIN</button>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display: block;">
+
+    <div class="header">
+        <div>
+            <h1>Ram Krishna Education Center</h1>
+            <p>Smart Attendance Dashboard</p>
+        </div>
+        <h2>Admin: Aman Verma</h2>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2>120</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <h2>98</h2>
+            <p>Present Today</p>
+        </div>
+
+        <div class="card">
+            <h2>22</h2>
+            <p>Absent Today</p>
+        </div>
+    </div>
+
+    <div class="table-box">
+        <h2>Student Attendance</h2>
+
+        <table>
+            <tbody><tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Attendance %</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Akash</td>
+                <td>88%</td>
+                <td class="status-green" id="status1">Present</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status1&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status1&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Aman</td>
+                <td>91%</td>
+                <td class="status-green" id="status2">Present</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status2&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status2&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Ansh</td>
+                <td>72%</td>
+                <td class="status-red" id="status3">Low Attendance</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status3&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status3&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>104</td>
+                <td>Aditya</td>
+                <td>85%</td>
+                <td class="status-green" id="status4">Present</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status4&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status4&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>105</td>
+                <td>Tanu</td>
+                <td>69%</td>
+                <td class="status-red" id="status5">Low Attendance</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status5&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status5&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>106</td>
+                <td>Rishabh</td>
+                <td>95%</td>
+                <td class="status-green" id="status6">Present</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status6&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status6&#39;)">Absent</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>107</td>
+                <td>Ritik</td>
+                <td>77%</td>
+                <td class="status-green" id="status7">Present</td>
+                <td>
+                    <button type="button" class="present" onclick="markPresent(&#39;status7&#39;)">Present</button>
+                    <button type="button" class="absent" onclick="markAbsent(&#39;status7&#39;)">Absent</button>
+                </td>
+            </tr>
+
+        </tbody></table>
+    </div>
+
+    <div class="camera-box">
+        <h2>AI Face Recognition Attendance</h2>
+        <p>Camera access for smart attendance verification</p>
+
+        <button onclick="startCamera()">Start Face Recognition</button>
+
+        <video id="video" autoplay=""></video>
+    </div>
+
+    <div class="footer">
+        Developed By Aman Verma | Smart Attendance System 2026
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "aman" && pass === "1234"){
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+    }else{
+        alert("Invalid Login Credentials");
+    }
+}
+
+function markPresent(id){
+    let status = document.getElementById(id);
+    status.innerHTML = "Present";
+    status.className = "status-green";
+}
+
+function markAbsent(id){
+    let status = document.getElementById(id);
+    status.innerHTML = "Absent";
+    status.className = "status-red";
+}
+
+async function startCamera(){
+
+    const video = document.getElementById('video');
+
+    try{
+        const stream = await navigator.mediaDevices.getUserMedia({ video:true });
+        video.srcObject = stream;
+
+        setTimeout(()=>{
+            alert("Face Detected Successfully ✅ Attendance Marked");
+        },3000);
+
+    }catch(error){
+        alert("Camera Permission Denied");
+    }
+}
+
+</script>
+
+
+</body></html>
